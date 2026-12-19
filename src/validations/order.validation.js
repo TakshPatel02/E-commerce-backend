@@ -17,7 +17,14 @@ const verifyPaymentSchema = z.object({
     razorpaySignature: z.string().trim().min(1, "razorpaySignature is required.")
 });
 
+const updateOrderStatusSchema = z.object({
+    status: z.enum(["pending", "paid", "shipped", "delivered", "cancelled"], {
+        message: 'Status must be "pending", "paid", "shipped", "delivered", or "cancelled".'
+    })
+});
+
 export {
     createOrderSchema,
-    verifyPaymentSchema
+    verifyPaymentSchema,
+    updateOrderStatusSchema
 };
